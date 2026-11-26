@@ -6,10 +6,10 @@
   <title>Contact — Tibhesh Lamichhane</title>
   <link rel="icon" href="media/favicon.ico?v=1" sizes="any" />
   <link rel="apple-touch-icon" href="media/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=20261119-icon1" />
+  <link rel="stylesheet" href="style.css?v=20261126-canvas1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
   <style>
     /* entrance animations */
     .contact-heading,
@@ -51,30 +51,18 @@
     }
     .form-success.show { display: block; }
   </style>
+  <link rel="stylesheet" href="nav-preview.css?v=6" />
 </head>
 <body class="page">
 
   <!-- NAV -->
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">Tibhesh Lamichhane</a>
-    <ul class="nav-links">
-      <li><a href="index.html">All Projects</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
-      <li><a href="https://instagram.com/tibhesh" target="_blank" rel="noopener">Instagram ↗</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">All Projects</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="https://instagram.com/tibhesh" target="_blank">Instagram ↗</a>
-  </div>
+  <nav class="artist-nav" aria-label="Main navigation">
+<div class="artist-name"><a class="nav-roll" href="index.html"><span class="nav-roll-window"><span class="nav-roll-track"><span>Tibhesh Lamichhane</span><span aria-hidden="true">Tibhesh Lamichhane</span></span></span></a></div>
+<ul class="artist-links"><li><a class="nav-roll" data-project-filter="all" href="index.html?filter=all"><span class="nav-roll-window"><span class="nav-roll-track"><span>All Projects</span><span aria-hidden="true">All Projects</span></span></span></a></li>
+<li><a class="nav-roll" data-project-filter="commercial" href="index.html?filter=commercial"><span class="nav-roll-window"><span class="nav-roll-track"><span>Commercial</span><span aria-hidden="true">Commercial</span></span></span></a></li>
+<li><a class="nav-roll" data-project-filter="editorial" href="index.html?filter=editorial"><span class="nav-roll-window"><span class="nav-roll-track"><span>Editorial</span><span aria-hidden="true">Editorial</span></span></span></a></li>
+<li><a class="nav-roll" data-project-filter="documentary" href="project.html?id=nepal"><span class="nav-roll-window"><span class="nav-roll-track"><span>Documentary</span><span aria-hidden="true">Documentary</span></span></span></a></li>
+</ul><div class="artist-info"><a class="nav-roll info-link" href="about.html"><span class="nav-roll-window"><span class="nav-roll-track"><span>Info</span><span aria-hidden="true">Info</span></span></span></a></div></nav>
 
   <!-- CONTACT LAYOUT -->
   <div class="contact-layout contact-page">
@@ -96,16 +84,12 @@
         <a href="mailto:tibheshlc@gmail.com" class="contact-value">tibheshlc@gmail.com</a>
       </div>
       <div class="contact-line">
-        <span class="contact-label">Phone</span>
-        <a href="tel:+9779824446628" class="contact-value">+977 9824446628</a>
-      </div>
-      <div class="contact-line">
         <span class="contact-label">Instagram</span>
         <a href="https://instagram.com/tibhesh" target="_blank" rel="noopener" class="contact-value">@tibhesh</a>
       </div>
       <div class="contact-line">
-        <span class="contact-label">Location</span>
-        <span class="contact-value" style="cursor:default;">Kathmandu, Nepal</span>
+        <span class="contact-label">Studio address</span>
+        <span class="contact-value" style="cursor:default;">Lazimpat, Kathmandu</span>
       </div>
     </div>
 
@@ -145,7 +129,7 @@
     <span>© <span data-copyright-year>2026</span> Tibhesh Lamichhane</span>
   </footer>
 
-  <script src="script.js?v=20261120-footer1"></script>
+  <script src="script.js?v=20261126-nav6"></script>
   <script>
     const CONTACT_URL = 'https://tibhesh.com/api/contact';
 

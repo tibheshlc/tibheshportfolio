@@ -260,43 +260,56 @@ window.PROJECTS = PROJECTS;
 
 
 /* ---- NAV ACTIVE STATE ---- */
-(function markActiveNav() {
-  const page = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    const href = a.getAttribute('href') || '';
-    if (
-      (page === 'index.html' && (href === 'index.html' || href === './')) ||
-      (page === 'about.html' && href === 'about.html') ||
-      (page === 'contact.html' && href === 'contact.html')
-    ) {
-      a.classList.add('active');
-    }
-  });
-})();
-
-
-/* ---- MOBILE MENU ---- */
-const hamburger  = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-
-if (hamburger && mobileMenu) {
-  let open = false;
-  hamburger.addEventListener('click', () => {
-    open = !open;
-    hamburger.classList.toggle('open', open);
-    mobileMenu.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      open = false;
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = '';
+(function initArtistNavigation() {
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const categoryLinks = [...document.querySelectorAll('[data-project-filter]')];
+  const cards = [...document.querySelectorAll('.grid-item')];
+  const setFilter = (filter, animate = false) => {
+    categoryLinks.forEach(link => {
+      if (link.dataset.projectFilter === filter) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    cards.forEach((card, index) => {
+      const visible = filter === 'all' || card.dataset.filter === filter;
+      card.classList.toggle('hidden', !visible);
+      if (visible && animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        card.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: index * 20, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      }
+    });
+  };
+  if (cards.length) {
+    const readFilter = () => {
+      const filter = new URLSearchParams(location.search).get('filter') || 'all';
+      setFilter(categoryLinks.some(link => link.dataset.projectFilter === filter) ? filter : 'all');
+    };
+    readFilter();
+    categoryLinks.forEach(link => link.addEventListener('click', event => {
+      if (link.dataset.projectFilter === 'documentary' || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({}, '', link.href);
+      setFilter(link.dataset.projectFilter, true);
+    }));
+    addEventListener('popstate', readFilter);
+  } else if (page === 'project.html') {
+    const project = PROJECTS.find(p => p.id === new URLSearchParams(location.search).get('id'));
+    if (project) setFilter(project.filter);
+  }
+  if (page === 'about.html' || page === 'contact.html') {
+    document.querySelector('.info-link')?.setAttribute('aria-current', 'page');
+  }
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.artist-nav a:not([target])').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedMotion.matches) return;
+      const destination = new URL(link.href);
+      if (destination.href === location.href) return;
+      event.preventDefault();
+      document.body.classList.add('nav-departing');
+      setTimeout(() => location.assign(destination.href), 200);
     });
   });
-}
-
+  addEventListener('pageshow', () => document.body.classList.remove('nav-departing'));
+})();
 
 /* ---- SCROLL REVEAL ---- */
 function initReveal() {
@@ -321,3 +334,33 @@ initReveal();
 document.querySelectorAll('[data-copyright-year]').forEach(element => {
   element.textContent = String(new Date().getFullYear());
 });
+
+// Roll the large Info text into view, word by word, without duplicating accessible text.
+(() => {
+  const blocks = document.querySelectorAll('.info-intro h1, .info-intro > p');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('text-rolled');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .15 });
+  blocks.forEach(block => {
+    let index = 0;
+    [...block.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).forEach(node => {
+      const fragment = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(word => {
+        if (!word.trim()) { fragment.append(document.createTextNode(word)); return; }
+        const window = document.createElement('span');
+        window.className = 'text-roll-word';
+        const inner = document.createElement('span');
+        inner.textContent = word;
+        inner.style.setProperty('--word-delay', `${Math.min(index++ * 28, 500)}ms`);
+        window.append(inner);
+        fragment.append(window);
+      });
+      node.replaceWith(fragment);
+    });
+    observer.observe(block);
+  });
+})();
