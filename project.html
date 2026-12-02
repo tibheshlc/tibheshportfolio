@@ -30,7 +30,7 @@
     }
   </style>
   <link rel="stylesheet" href="nav-preview.css?v=6" />
-<link rel="stylesheet" href="documentary.css?v=4" />
+<link rel="stylesheet" href="documentary.css?v=5" />
 </head>
 <body class="page">
 
@@ -98,7 +98,7 @@
     " onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">&#8594;</button>
   </div>
 
-  <script src="script.js?v=20261126-nav6"></script>
+  <script src="script.js?v=20261202-drawn4"></script>
   <script>
     (function renderProject() {
       const params  = new URLSearchParams(window.location.search);
@@ -172,6 +172,7 @@
       let finalPhotosHTML = '';
       if (p.photos && p.photos.length) {
         const photoItems = p.photos.map((ph, i) => `
+          ${ph.section ? `<h2 class="photo-section-title">${ph.section}</h2>` : ''}
           <div class="photo-item reveal ${ph.wide ? 'wide' : ''}" data-index="${i}">
             <img src="${ph.src}" alt="${p.title}" class="lightbox-trigger" />
           </div>`);

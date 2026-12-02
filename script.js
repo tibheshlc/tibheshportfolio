@@ -88,6 +88,31 @@ const PROJECTS = [
     ]
   },
   {
+    id: 'drawn-by-four',
+    title: 'Drawn by Four',
+    subtitle: 'Product Photography & Product Design',
+    category: 'Commercial',
+    filter: 'commercial',
+    client: 'Drawn by Four',
+    role: 'Product Photography & Product Design',
+    description: 'Product photography and product design for Drawn by Four. Featuring Color, Dhaka, and Lines — a study of playing cards and packaging, bringing colour, pattern, and tactile detail into focus through light and composition.',
+    heroImage: 'media/drawn-by-four/05.webp',
+    thumbImage: 'media/drawn-by-four/cover-dhaka.webp',
+    photos: [
+      { src: 'media/drawn-by-four/11.webp' },
+      { src: 'media/drawn-by-four/09.webp' },
+      { src: 'media/drawn-by-four/10.webp' },
+      { src: 'media/drawn-by-four/08.webp', wide: true },
+      { src: 'media/drawn-by-four/03.webp' },
+      { src: 'media/drawn-by-four/05.webp' },
+      { src: 'media/drawn-by-four/06.webp' },
+      { src: 'media/drawn-by-four/04.webp', wide: true },
+      { src: 'media/drawn-by-four/01.webp' },
+      { src: 'media/drawn-by-four/02.webp' },
+      { src: 'media/drawn-by-four/07.webp' }
+    ]
+  },
+  {
     id: 'never-enough',
     title: 'Never Enough',
     subtitle: 'Fashion Editorial',
