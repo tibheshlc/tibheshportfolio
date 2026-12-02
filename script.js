@@ -90,7 +90,7 @@ const PROJECTS = [
   {
     id: 'drawn-by-four',
     title: 'Drawn by Four',
-    subtitle: 'Product Photography & Product Design',
+    subtitle: '',
     category: 'Commercial',
     filter: 'commercial',
     client: 'Drawn by Four',
